@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="KAO-X: catálogo de recargas, monedas y tarjetas digitales para tus videojuegos favoritos. Haz tu pedido directamente por WhatsApp.">
+  <title>KAO-X | Gaming digital, a otro nivel</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="pulse-dot"></span> RECARGAS Y MONEDAS DIGITALES <span class="announcement-divider">/</span> PEDIDOS DIRECTOS POR WHATSAPP</div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="KAO-X inicio"><span class="brand-mark">K</span><span class="brand-name">KAO<span>-</span>X</span><span class="brand-tag">GAMING STORE</span></a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo comprar</a><a href="#faq">Ayuda</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener"><span class="wa-icon">◔</span><span>WhatsApp</span></a>
+      <button class="cart-trigger" id="open-cart" aria-label="Abrir carrito"><span class="cart-svg">▣</span><span class="cart-label">Carrito</span><span class="cart-count" id="cart-count">0</span></button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobile-nav"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo comprar</a><a href="#faq">Ayuda</a></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid"></div><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> TU ZONA GAMER EMPIEZA AQUÍ</div>
+        <h1>SUBE DE<br><span class="gradient-text">NIVEL.</span><br>DOMINA EL JUEGO.</h1>
+        <p class="hero-copy">Tus monedas, tus recargas y tus tarjetas digitales favoritas. Encuentra lo que buscas, arma tu carrito y envía tu pedido por WhatsApp.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#catalogo">EXPLORAR CATÁLOGO <span>↗</span></a><button class="btn btn-ghost" id="hero-cart">VER MI CARRITO <span>＋</span></button></div>
+        <div class="hero-trust"><div class="trust-item"><span class="trust-icon red">✦</span><span><b>+20 juegos</b><small>en un solo lugar</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon green">✓</span><span><b>Pedido fácil</b><small>por WhatsApp</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon purple">◈</span><span><b>Atención directa</b><small>sin pasarela de pago</small></span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Arte gráfico original de KAO-X">
+        <div class="hero-art-top"><span class="live-pill"><i></i> GAMING MODE ON</span><span class="hero-art-number">KX / 001</span></div>
+        <div class="hero-x">X</div><div class="hero-art-ring ring-a"></div><div class="hero-art-ring ring-b"></div>
+        <div class="hero-art-bottom"><span>POWER UP YOUR GAME</span><span>KAO-X®</span></div>
+        <div class="floating-chip chip-red">+ LEVEL UP</div><div class="floating-chip chip-green">XP BOOST</div>
+      </div>
+      <div class="hero-bottomline"><span>DESLIZA Y DESCUBRE</span><span class="scroll-line"></span><span>01 — 04</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Juegos destacados"><div class="ticker-track"><span>FREE FIRE</span><i>✦</i><span>ROBLOX</span><i>✦</i><span>FORTNITE</span><i>✦</i><span>CALL OF DUTY</span><i>✦</i><span>VALORANT</span><i>✦</i><span>EA SPORTS FC</span><i>✦</i><span>GENSHIN IMPACT</span><i>✦</i><span>FREE FIRE</span><i>✦</i><span>ROBLOX</span><i>✦</i><span>FORTNITE</span><i>✦</i><span>CALL OF DUTY</span><i>✦</i><span>VALORANT</span><i>✦</i><span>EA SPORTS FC</span></div></section>
+
+    <section class="catalog-section section-wrap" id="catalogo">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ELIGE TU PRÓXIMO POWER-UP</div><h2>CATÁLOGO <span class="gradient-text">GAMER</span></h2><p>Busca tu juego, elige tu paquete y agrégalo al carrito.</p></div><div class="catalog-count"><strong id="visible-count">24</strong><span>JUEGOS<br>DISPONIBLES</span></div></div>
+      <div class="catalog-tools">
+        <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Buscar juego, moneda o tarjeta..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <div class="sort-wrap"><label for="sort-select">Ordenar</label><select id="sort-select"><option value="popular">Destacados</option><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option></select></div>
+      </div>
+      <div class="filter-row" id="filter-row" aria-label="Filtrar por categoría"><button class="filter-chip active" data-filter="Todos">Todos <span>24</span></button><button class="filter-chip" data-filter="Móvil">Móvil</button><button class="filter-chip" data-filter="Consola y PC">Consola y PC</button></div>
+      <div class="games-grid" id="games-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>NO ENCONTRAMOS ESE JUEGO</h3><p>Prueba con otro nombre o cambia el filtro.</p><button class="btn btn-ghost" id="clear-search">Limpiar búsqueda</button></div>
+      <div class="catalog-footnote"><span class="footnote-star">✦</span> ¿No encuentras tu juego? <a href="https://wa.me/573232240077" target="_blank" rel="noopener">Pregúntanos por WhatsApp ↗</a></div>
+    </section>
+
+    <section class="how-section" id="como-funciona"><div class="section-wrap"><div class="section-heading centered"><div><div class="eyebrow"><span class="eyebrow-line"></span> RÁPIDO, SIMPLE, SIN VUELTAS</div><h2>¿CÓMO <span class="gradient-text">COMPRAR?</span></h2><p>Tu pedido se prepara en tres pasos.</p></div></div><div class="steps-grid"><article class="step-card"><span class="step-number">01</span><div class="step-icon step-red">⌕</div><h3>ELIGE TU JUEGO</h3><p>Explora el catálogo y selecciona el paquete o saldo digital que necesitas.</p><span class="step-line"></span></article><article class="step-card"><span class="step-number">02</span><div class="step-icon step-purple">▣</div><h3>ARMA TU CARRITO</h3><p>Agrega varios productos, ajusta las cantidades y revisa tu solicitud.</p><span class="step-line"></span></article><article class="step-card"><span class="step-number">03</span><div class="step-icon step-green">↗</div><h3>ENVÍA POR WHATSAPP</h3><p>Se genera un mensaje con el resumen de tu pedido para confirmar disponibilidad y precio.</p><span class="step-line"></span></article></div></div></section>
+
+    <section class="promo-band section-wrap"><div class="promo-glow"></div><div class="promo-content"><span class="promo-kicker">¿LISTO PARA EL SIGUIENTE NIVEL?</span><h2>EL JUEGO NO<br><span class="gradient-text">ESPERA.</span></h2><p>Arma tu pedido y habla directamente con KAO-X.</p><a class="btn btn-primary" href="https://wa.me/573232240077?text=Hola%20KAO-X%2C%20quiero%20consultar%20por%20una%20recarga." target="_blank" rel="noopener">HABLAR POR WHATSAPP <span>↗</span></a></div><div class="promo-symbol">K<span>X</span></div></section>
+
+    <section class="faq-section section-wrap" id="faq"><div class="faq-title"><div class="eyebrow"><span class="eyebrow-line"></span> TE AYUDAMOS</div><h2>ANTES DE<br><span class="gradient-text">COMPRAR.</span></h2></div><div class="faq-list"><details><summary>¿Cómo confirmo el precio de un paquete?<span>＋</span></summary><p>Los precios se confirman por WhatsApp. Así podemos verificar la presentación, región y disponibilidad antes de cerrar tu pedido.</p></details><details><summary>¿Qué datos debo enviar?<span>＋</span></summary><p>Según el juego, puede que necesitemos tu ID de jugador, servidor o región. No compartas contraseñas ni códigos de acceso.</p></details><details><summary>¿El pedido se paga desde esta página?<span>＋</span></summary><p>No. El catálogo prepara el pedido y te dirige a WhatsApp para confirmar precio, disponibilidad y forma de pago directamente.</p></details><details><summary>¿Puedo pedir varios juegos a la vez?<span>＋</span></summary><p>Sí. Añade diferentes productos al carrito y enviaremos un único resumen con todos los paquetes seleccionados.</p></details></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">K</span><span class="brand-name">KAO<span>-</span>X</span><span class="brand-tag">GAMING STORE</span></a><p>Tu catálogo digital para jugar sin límites.<br><span>Monedas • Recargas • Gift Cards</span></p><a class="footer-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener">WHATSAPP ↗</a></div><div class="footer-bottom"><span>© <span id="current-year"></span> KAO-X. Todos los derechos reservados.</span><span>CATÁLOGO DIGITAL · COLOMBIA</span></div><p class="disclaimer">Las marcas y nombres de videojuegos pertenecen a sus respectivos titulares. KAO-X es un catálogo independiente y no representa oficialmente a las marcas mencionadas.</p></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="drawer-header"><div><span class="drawer-kicker">TU SELECCIÓN</span><h2>MI CARRITO <span id="drawer-count">(0)</span></h2></div><button class="icon-btn" id="close-cart" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty"><div class="empty-cart-icon">▣</div><h3>TU CARRITO ESTÁ VACÍO</h3><p>Encuentra tu próximo power-up en el catálogo.</p><button class="btn btn-primary" id="back-to-catalog">EXPLORAR JUEGOS</button></div></div>
+    <div class="cart-checkout" id="cart-checkout" hidden>
+      <div class="cart-note">Los precios y la disponibilidad se confirman por WhatsApp.</div>
+      <label class="field-label" for="customer-name">Tu nombre <span>(opcional)</span></label><input class="checkout-input" id="customer-name" type="text" maxlength="80" placeholder="¿Cómo te llamas?">
+      <label class="field-label" for="player-data">ID / usuario del juego <span>(si aplica)</span></label><input class="checkout-input" id="player-data" type="text" maxlength="100" placeholder="Escribe tu ID de jugador">
+      <label class="field-label" for="order-notes">Notas adicionales <span>(opcional)</span></label><textarea class="checkout-input notes-input" id="order-notes" rows="2" maxlength="300" placeholder="Servidor, plataforma, región u otra indicación..."></textarea>
+      <div class="totals"><div><span>Productos</span><b id="subtotal-count">0 unidades</b></div><div><span>Total estimado</span><b id="cart-total">Por confirmar</b></div></div>
+      <button class="btn btn-whatsapp" id="send-whatsapp"><span class="whatsapp-mark">◔</span> ENVIAR PEDIDO POR WHATSAPP <span>↗</span></button>
+      <p class="checkout-terms">Al continuar se abrirá WhatsApp con el detalle de tu solicitud. No se realiza ningún cobro en esta página.</p>
+    </div>
+  </aside>
+
+  <div class="product-modal-wrap" id="product-modal-wrap" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="icon-btn modal-close" id="close-modal" aria-label="Cerrar">×</button>
+      <div class="modal-art" id="modal-art"></div>
+      <div class="modal-content"><span class="modal-kicker" id="modal-category">VIDEOJUEGO</span><h2 id="modal-title">Juego</h2><p id="modal-description"></p><label class="field-label" for="package-select">ELIGE TU PAQUETE</label><select id="package-select" class="package-select"></select><div class="modal-price-row"><span>Precio</span><strong id="modal-price">Por confirmar</strong></div><button class="btn btn-primary modal-add" id="modal-add">AGREGAR AL CARRITO <span>＋</span></button><p class="modal-note">Precio y disponibilidad sujetos a confirmación por WhatsApp.</p></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><b>AGREGADO AL CARRITO</b></div>
+  <a class="floating-wa" href="https://wa.me/573232240077" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><span>◔</span></a>
+</body>
+</html>
