@@ -43,8 +43,8 @@
     $('#visible-count').textContent = products.length;
     $('#games-grid').innerHTML = products.map(product => `
       <article class="game-card reveal" data-product="${safeText(product.id)}">
-        <div class="game-art">
-          <img src="assets/${safeText(product.art)}.svg" alt="Arte original de ${safeText(product.name)}" loading="lazy" decoding="async" width="900" height="540" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')">
+        <div class="game-art" data-game="${safeText(product.name)}">
+          <img src="${safeText(product.imageUrl)}" alt="Imagen de ${safeText(product.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="900" height="540" onerror="this.onerror=null;this.hidden=true;this.parentElement.classList.add('image-fallback')">
           ${product.tag ? `<span class="game-tag ${safeText(product.tagTone || '')}">${safeText(product.tag)}</span>` : ''}
           <span class="game-logo-mark">${safeText(product.name)}</span>
         </div>
@@ -64,7 +64,9 @@
     const product = productById(productId);
     if(!product) return;
     activeProductId = productId;
-    $('#modal-art').innerHTML = `<img src="assets/${safeText(product.art)}.svg" alt="Arte de ${safeText(product.name)}" decoding="async" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')">`;
+    $('#modal-art').dataset.game = product.name;
+    $('#modal-art').classList.remove('image-fallback');
+    $('#modal-art').innerHTML = `<img src="${safeText(product.imageUrl)}" alt="Imagen de ${safeText(product.name)}" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;this.parentElement.classList.add('image-fallback')">`;
     $('#modal-category').textContent = `${product.category.toUpperCase()} / ${product.subtitle.toUpperCase()}`;
     $('#modal-title').textContent = product.name;
     $('#modal-description').textContent = product.description;
@@ -116,7 +118,7 @@
       if(!product || !pack) return '';
       const line = discountedPrice(pack.price);
       return `<article class="cart-item" data-cart-key="${safeText(item.key)}">
-        <div class="cart-item-art"><img src="assets/${safeText(product.art)}.svg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')"></div>
+        <div class="cart-item-art" data-game="${safeText(product.name)}"><img src="${safeText(product.imageUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;this.parentElement.classList.add('image-fallback')"></div>
         <div><h4>${safeText(product.name)}</h4><p>${safeText(pack.name)}</p><div class="cart-item-controls"><button class="qty-btn" data-qty="-1" aria-label="Restar">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" data-qty="1" aria-label="Sumar">＋</button><button class="remove-item" data-remove="true">ELIMINAR</button></div></div>
         <div class="cart-item-price">${line === null ? 'Consultar' : money(line * item.qty)}</div>
       </article>`;
