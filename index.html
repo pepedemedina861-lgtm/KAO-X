@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090f">
+  <meta name="theme-color" content="#08080a">
   <meta name="description" content="KAO-X: catálogo de recargas, monedas y tarjetas digitales para tus videojuegos favoritos. Haz tu pedido directamente por WhatsApp.">
   <title>KAO-X | Gaming digital, a otro nivel</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -17,12 +17,15 @@
 <body>
   <div class="announcement"><span class="pulse-dot"></span> RECARGAS Y MONEDAS DIGITALES <span class="announcement-divider">/</span> PEDIDOS DIRECTOS POR WHATSAPP</div>
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="KAO-X inicio"><span class="brand-mark">K</span><span class="brand-name">KAO<span>-</span>X</span><span class="brand-tag">GAMING STORE</span></a>
+    <a class="brand brand-image" href="#top" aria-label="KAO-X inicio">
+      <img src="assets/kao-x-kx.png" alt="Emblema KX de KAO-X" width="72" height="72" onerror="this.onerror=null;this.src='assets/favicon.svg'">
+      <span class="brand-lockup"><strong>KAO<span>-X</span></strong><small>RECARGAS GAMER</small></span>
+    </a>
     <nav class="desktop-nav" aria-label="Navegación principal">
       <a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo comprar</a><a href="#faq">Ayuda</a>
     </nav>
     <div class="header-actions">
-      <a class="header-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener"><span class="wa-icon">◔</span><span>WhatsApp</span></a>
+      <a class="header-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener"><span class="wa-icon">↗</span><span>WhatsApp</span></a>
       <button class="cart-trigger" id="open-cart" aria-label="Abrir carrito"><span class="cart-svg">▣</span><span class="cart-label">Carrito</span><span class="cart-count" id="cart-count">0</span></button>
       <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
     </div>
@@ -37,11 +40,11 @@
         <h1>SUBE DE<br><span class="gradient-text">NIVEL.</span><br>DOMINA EL JUEGO.</h1>
         <p class="hero-copy">Tus monedas, tus recargas y tus tarjetas digitales favoritas. Encuentra lo que buscas, arma tu carrito y envía tu pedido por WhatsApp.</p>
         <div class="hero-buttons"><a class="btn btn-primary" href="#catalogo">EXPLORAR CATÁLOGO <span>↗</span></a><button class="btn btn-ghost" id="hero-cart">VER MI CARRITO <span>＋</span></button></div>
-        <div class="hero-trust"><div class="trust-item"><span class="trust-icon red">✦</span><span><b>+20 juegos</b><small>en un solo lugar</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon green">✓</span><span><b>Pedido fácil</b><small>por WhatsApp</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon purple">◈</span><span><b>Atención directa</b><small>sin pasarela de pago</small></span></div></div>
+        <div class="hero-trust"><div class="trust-item"><span class="trust-icon red">✦</span><span><b>+20 juegos</b><small>en un solo lugar</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon red">✓</span><span><b>Pedido fácil</b><small>por WhatsApp</small></span></div><div class="trust-separator"></div><div class="trust-item"><span class="trust-icon red">◈</span><span><b>Atención directa</b><small>sin pasarela de pago</small></span></div></div>
       </div>
       <div class="hero-art" aria-label="Arte gráfico original de KAO-X">
         <div class="hero-art-top"><span class="live-pill"><i></i> GAMING MODE ON</span><span class="hero-art-number">KX / 001</span></div>
-        <div class="hero-x">X</div><div class="hero-art-ring ring-a"></div><div class="hero-art-ring ring-b"></div>
+        <div class="hero-art-logo"><img src="assets/kao-x-kx.png" alt="Emblema KX de KAO-X" width="520" height="520" onerror="this.onerror=null;this.src='assets/favicon.svg'"></div><div class="hero-art-ring ring-a"></div><div class="hero-art-ring ring-b"></div>
         <div class="hero-art-bottom"><span>POWER UP YOUR GAME</span><span>KAO-X®</span></div>
         <div class="floating-chip chip-red">+ LEVEL UP</div><div class="floating-chip chip-green">XP BOOST</div>
       </div>
@@ -69,7 +72,10 @@
     <section class="faq-section section-wrap" id="faq"><div class="faq-title"><div class="eyebrow"><span class="eyebrow-line"></span> TE AYUDAMOS</div><h2>ANTES DE<br><span class="gradient-text">COMPRAR.</span></h2></div><div class="faq-list"><details><summary>¿Cómo confirmo el precio de un paquete?<span>＋</span></summary><p>Los precios se confirman por WhatsApp. Así podemos verificar la presentación, región y disponibilidad antes de cerrar tu pedido.</p></details><details><summary>¿Qué datos debo enviar?<span>＋</span></summary><p>Según el juego, puede que necesitemos tu ID de jugador, servidor o región. No compartas contraseñas ni códigos de acceso.</p></details><details><summary>¿El pedido se paga desde esta página?<span>＋</span></summary><p>No. El catálogo prepara el pedido y te dirige a WhatsApp para confirmar precio, disponibilidad y forma de pago directamente.</p></details><details><summary>¿Puedo pedir varios juegos a la vez?<span>＋</span></summary><p>Sí. Añade diferentes productos al carrito y enviaremos un único resumen con todos los paquetes seleccionados.</p></details></div></section>
   </main>
 
-  <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">K</span><span class="brand-name">KAO<span>-</span>X</span><span class="brand-tag">GAMING STORE</span></a><p>Tu catálogo digital para jugar sin límites.<br><span>Monedas • Recargas • Gift Cards</span></p><a class="footer-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener">WHATSAPP ↗</a></div><div class="footer-bottom"><span>© <span id="current-year"></span> KAO-X. Todos los derechos reservados.</span><span>CATÁLOGO DIGITAL · COLOMBIA</span></div><p class="disclaimer">Las marcas y nombres de videojuegos pertenecen a sus respectivos titulares. KAO-X es un catálogo independiente y no representa oficialmente a las marcas mencionadas.</p></footer>
+  <footer class="site-footer"><div class="footer-main"><a class="brand brand-image footer-brand" href="#top" aria-label="KAO-X inicio">
+      <img src="assets/kao-x-kx.png" alt="Emblema KX de KAO-X" width="72" height="72" onerror="this.onerror=null;this.src='assets/favicon.svg'">
+      <span class="brand-lockup"><strong>KAO<span>-X</span></strong><small>RECARGAS GAMER</small></span>
+    </a><p>Tu catálogo digital para jugar sin límites.<br><span>Monedas • Recargas • Gift Cards</span></p><a class="footer-whatsapp" href="https://wa.me/573232240077" target="_blank" rel="noopener">WHATSAPP ↗</a></div><div class="footer-bottom"><span>© <span id="current-year"></span> KAO-X. Todos los derechos reservados.</span><span>CATÁLOGO DIGITAL · COLOMBIA</span></div><p class="disclaimer">Las marcas y nombres de videojuegos pertenecen a sus respectivos titulares. KAO-X es un catálogo independiente y no representa oficialmente a las marcas mencionadas.</p></footer>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Carrito de compras">
@@ -95,6 +101,9 @@
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><b>AGREGADO AL CARRITO</b></div>
-  <a class="floating-wa" href="https://wa.me/573232240077" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><span>◔</span></a>
+  <a class="floating-wa" href="https://wa.me/573232240077" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><span>W</span></a>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 </body>
 </html>

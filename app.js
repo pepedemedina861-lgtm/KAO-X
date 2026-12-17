@@ -42,9 +42,9 @@
     if(sort === 'za') products.sort((a,b) => b.name.localeCompare(a.name, 'es'));
     $('#visible-count').textContent = products.length;
     $('#games-grid').innerHTML = products.map(product => `
-      <article class="game-card" data-product="${safeText(product.id)}">
+      <article class="game-card reveal" data-product="${safeText(product.id)}">
         <div class="game-art">
-          <img src="assets/${safeText(product.art)}.svg" alt="Arte original de ${safeText(product.name)}" loading="lazy" width="900" height="540">
+          <img src="assets/${safeText(product.art)}.svg" alt="Arte original de ${safeText(product.name)}" loading="lazy" decoding="async" width="900" height="540" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')">
           ${product.tag ? `<span class="game-tag ${safeText(product.tagTone || '')}">${safeText(product.tag)}</span>` : ''}
           <span class="game-logo-mark">${safeText(product.name)}</span>
         </div>
@@ -55,6 +55,7 @@
           <div class="game-actions"><span class="price-hint">${product.packages.some(pack => discountedPrice(pack.price) !== null) ? 'Desde' : 'Paquetes'}<b>${(() => { const prices = product.packages.map(pack => discountedPrice(pack.price)).filter(price => price !== null); return prices.length ? money(Math.min(...prices)) : 'Precio por confirmar'; })()}</b></span><button class="card-add" data-open-product="${safeText(product.id)}">VER PAQUETES <span class="card-plus">＋</span></button></div>
         </div>
       </article>`).join('');
+    observeRevealElements($('#games-grid'));
     $('#empty-state').hidden = products.length !== 0;
     $('#games-grid').hidden = products.length === 0;
   }
@@ -63,7 +64,7 @@
     const product = productById(productId);
     if(!product) return;
     activeProductId = productId;
-    $('#modal-art').innerHTML = `<img src="assets/${safeText(product.art)}.svg" alt="Arte de ${safeText(product.name)}">`;
+    $('#modal-art').innerHTML = `<img src="assets/${safeText(product.art)}.svg" alt="Arte de ${safeText(product.name)}" decoding="async" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')">`;
     $('#modal-category').textContent = `${product.category.toUpperCase()} / ${product.subtitle.toUpperCase()}`;
     $('#modal-title').textContent = product.name;
     $('#modal-description').textContent = product.description;
@@ -115,7 +116,7 @@
       if(!product || !pack) return '';
       const line = discountedPrice(pack.price);
       return `<article class="cart-item" data-cart-key="${safeText(item.key)}">
-        <div class="cart-item-art"><img src="assets/${safeText(product.art)}.svg" alt="" loading="lazy"></div>
+        <div class="cart-item-art"><img src="assets/${safeText(product.art)}.svg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/favicon.svg';this.classList.add('image-fallback')"></div>
         <div><h4>${safeText(product.name)}</h4><p>${safeText(pack.name)}</p><div class="cart-item-controls"><button class="qty-btn" data-qty="-1" aria-label="Restar">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" data-qty="1" aria-label="Sumar">＋</button><button class="remove-item" data-remove="true">ELIMINAR</button></div></div>
         <div class="cart-item-price">${line === null ? 'Consultar' : money(line * item.qty)}</div>
       </article>`;
@@ -166,6 +167,88 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
+  // Scroll reveals for static and dynamically rendered catalog cards.
+  let revealObserver = null;
+  function observeRevealElements(scope = document){
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      scope.querySelectorAll('.reveal').forEach(node => node.classList.add('is-visible'));
+      return;
+    }
+    if(!revealObserver){
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){ entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
+        });
+      }, {threshold:.12, rootMargin:'0px 0px -35px 0px'});
+    }
+    scope.querySelectorAll('.reveal:not(.is-visible)').forEach(node => revealObserver.observe(node));
+  }
+
+  // Custom pointer: enabled only on desktop devices with a real mouse.
+  function initCustomCursor(){
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!finePointer || reducedMotion) return;
+    const ring = $('#cursor-ring'), dot = $('#cursor-dot'), glow = $('#cursor-glow');
+    if(!ring || !dot || !glow) return;
+    document.body.classList.add('custom-cursor-enabled');
+    let lastTrail = 0;
+    let ringX = window.innerWidth / 2, ringY = window.innerHeight / 2;
+    let targetX = ringX, targetY = ringY;
+    const place = (node, x, y) => { node.style.transform = `translate3d(${x}px,${y}px,0)`; };
+    const animateRing = () => {
+      ringX += (targetX - ringX) * .22;
+      ringY += (targetY - ringY) * .22;
+      place(ring, ringX, ringY);
+      requestAnimationFrame(animateRing);
+    };
+    requestAnimationFrame(animateRing);
+    document.addEventListener('pointermove', event => {
+      targetX = event.clientX; targetY = event.clientY;
+      place(dot, targetX, targetY); place(glow, targetX, targetY);
+      const now = performance.now();
+      if(now - lastTrail > 58){
+        lastTrail = now;
+        const trail = document.createElement('i');
+        trail.className = 'cursor-trail';
+        trail.style.left = `${targetX - 2}px`;
+        trail.style.top = `${targetY - 2}px`;
+        document.body.appendChild(trail);
+        trail.addEventListener('animationend', () => trail.remove(), {once:true});
+      }
+    }, {passive:true});
+    document.addEventListener('pointerover', event => {
+      if(event.target.closest('a,button,select,summary,.game-card,[role="button"]')) ring.classList.add('is-hovering');
+    });
+    document.addEventListener('pointerout', event => {
+      if(event.target.closest('a,button,select,summary,.game-card,[role="button"]')) ring.classList.remove('is-hovering');
+    });
+    document.addEventListener('pointerdown', () => ring.classList.add('is-clicking'));
+    document.addEventListener('pointerup', () => ring.classList.remove('is-clicking'));
+  }
+
+  // Lightweight 3D tilt on game cards. Disabled for touch screens.
+  function initCardTilt(){
+    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const grid = $('#games-grid');
+    grid.addEventListener('pointermove', event => {
+      const card = event.target.closest('.game-card');
+      if(!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const rotateY = (x - .5) * 7;
+      const rotateX = (.5 - y) * 7;
+      card.style.setProperty('--shine-x', `${x * 100}%`);
+      card.style.setProperty('--shine-y', `${y * 100}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+    grid.addEventListener('pointerleave', event => {
+      const card = event.target.closest('.game-card');
+      if(card) card.style.transform = '';
+    }, true);
+  }
+
   // Catalog controls
   $('#filter-row').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]'); if(!button) return;
@@ -210,5 +293,10 @@
   });
 
   $('#current-year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.section-heading,.steps-grid .step-card,.promo-band,.faq-list details,.catalog-tools,.filter-row').forEach(node => node.classList.add('reveal'));
+  document.body.classList.add('motion-ready');
   renderProducts(); renderCart();
+  observeRevealElements(document);
+  initCustomCursor();
+  initCardTilt();
 })();
